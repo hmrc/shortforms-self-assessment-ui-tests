@@ -21,7 +21,7 @@ object AlreadySubmitted extends BasePage {
   override def pageUrl: String = "/declaration"
 
   override def pageTitle: String =
-    "You have already submitted this application - Self Assessment Forms - GOV.UK"
+    "You have already submitted this application - Self Assessment forms - GOV.UK"
 
 }
 //
