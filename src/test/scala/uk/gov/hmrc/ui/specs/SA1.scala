@@ -58,7 +58,7 @@ class SA1
 
       And("User enters contact details")
       ContactDetails.verifyPageTitle(ContactDetails.pageTitle)
-      ContactDetails.submitEmailAddress("user.test@digital.hmrc.co.uk")
+      ContactDetails.submitEmailAddress("organisation.user.test@digital.hmrc.co.uk")
       ContactDetails.submitPhoneNumber("+77421384211")
       ContactDetails.clickContinueButton()
 
@@ -323,10 +323,114 @@ class SA1
       And("User declares that the information provided is correct")
       Declaration.verifyPageTitle(Declaration.pageTitle)
       Declaration.submitDeclaration("Test User")
-//      Declaration.confirmSubmit()
-//
-//      Then("User checks their answers")
-//      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+      Declaration.confirmSubmit()
+
+      Then("User checks their answers")
+      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+    }
+
+    Scenario("Individual submits SA1 form") {
+      Given("User enters login using the Authority Wizard page with confidence level above 250")
+      AuthWizard.login(nino, "250", "Individual")
+      When("User navigates to Start details page")
+      StartPage.verifyPageTitle(StartPage.pageTitle)
+      Then("User begins to Register for Self Assessment")
+      StartPage.startNow()
+
+      And("User enters first and last name")
+      Name.verifyPageTitle(Name.pageTitle)
+      Name.submitName("Indie", "Doe")
+
+      Then("User has a previous last name")
+      AddPreviousLastName.verifyPageTitle(AddPreviousLastName.pageTitle)
+      AddPreviousLastName.continueAsYes()
+      PreviousLastName.verifyPageTitle(PreviousLastName.pageTitle)
+      PreviousLastName.submitPreviousLastName("Previous Last Name")
+      PreviousLastName.submitDate(PreviousLastName.Locators.lastNameChangeDate)
+      PreviousLastName.clickContinueButton()
+
+      Then("User enters date of birth")
+      DateOfBirth.verifyPageTitle(DateOfBirth.pageTitle)
+      DateOfBirth.submitDoB()
+      DateOfBirth.clickContinueButton()
+
+      And("User enters contact details")
+      ContactDetails.verifyPageTitle(ContactDetails.pageTitle)
+      ContactDetails.submitEmailAddress("individual.user.test@digital.hmrc.co.uk")
+      ContactDetails.submitPhoneNumber("0121 138 3211")
+      ContactDetails.clickContinueButton()
+
+      Then("User enters an address")
+      SelectCountry.submitCountry("United Kingdom")
+      SearchAddress.chooseManualAddress()
+      EnterAddress.enterManualAddress(
+        "25 Oakley Road",
+        "Flat 69",
+        "Lane 4",
+        "City of Test",
+        "Z11 1ZZ"
+      )
+      ReviewAddress.confirmAddress()
+
+      And("User enters date of when they moved to their address")
+      AddressMoveDate.verifyPageTitle(AddressMoveDate.pageTitle)
+      AddressMoveDate.submitDate(AddressMoveDate.Locators.moveAddressDate)
+      AddressMoveDate.clickContinueButton()
+
+      Then("User has a National Insurance Number")
+      AddNino.verifyPageTitle(AddNino.pageTitle)
+      AddNino.continueAsYes()
+      Nino.verifyPageTitle(Nino.pageTitle)
+      Nino.submitNino(nino)
+
+      And("User provides reasons they need to complete a tax return")
+      TaxReturnReasons.verifyPageTitle(TaxReturnReasons.pageTitle)
+      TaxReturnReasons.unselectAllCheckboxes()
+      TaxReturnReasons.selectTaxReturnReasons("Company Director Untaxed Earnings", true)
+      TaxReturnReasons.selectTaxReturnReasons("Trust or Settlement Income", true)
+      TaxReturnReasons.clickContinueButton()
+
+      Then("User enters date of when they get untaxed income as a director")
+      DateUntaxedIncomeDirector.verifyPageTitle(DateUntaxedIncomeDirector.pageTitle)
+      DateUntaxedIncomeDirector.submitDate(DateUntaxedIncomeDirector.Locators.dateUntaxedIncomeDirector)
+      DateUntaxedIncomeDirector.clickContinueButton()
+
+      Then("User enters date of when they started getting income from a trust or settlement")
+      DateTrustSettlement.verifyPageTitle(DateTrustSettlement.pageTitle)
+      DateTrustSettlement.submitDate(DateTrustSettlement.Locators.dateTrustSettlement)
+      DateTrustSettlement.clickContinueButton()
+
+      Then("User checks their answers")
+      CheckYourAnswers.verifyPageTitle(CheckYourAnswers.pageTitle)
+
+      And("User removed a National Insurance Number")
+      CheckYourAnswers.clickChangeLink("Check National Insurance Number")
+      AddNino.verifyPageTitle(AddNino.pageTitle)
+      AddNino.continueAsNo()
+
+      And("User provides reason to not having a National Insurance Number")
+      NoNino.verifyPageTitle(NoNino.pageTitle)
+      NoNino.inputOtherReason("This is the reason for User not having a NINO")
+      NoNino.clickContinueButton()
+
+      Then("User removes Previous Last Name")
+      CheckYourAnswers.clickChangeLink("Check Previous Last Name")
+      AddPreviousLastName.verifyPageTitle(AddPreviousLastName.pageTitle)
+      AddPreviousLastName.continueAsNo()
+      CheckYourAnswers.verifyPageTitle(CheckYourAnswers.pageTitle)
+      CheckYourAnswers.clickContinueButton()
+
+      And("User declares that the information provided is correct")
+      Declaration.verifyPageTitle(Declaration.pageTitle)
+      Declaration.submitDeclaration("Test User")
+      Declaration.confirmSubmit()
+
+      Then("User checks their answers")
+      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+      Confirmation.navigateBackToPage()
+
+      And("User lands on already submitted page")
+      AlreadySubmitted.verifyPageTitle(AlreadySubmitted.pageTitle)
     }
   }
 }
