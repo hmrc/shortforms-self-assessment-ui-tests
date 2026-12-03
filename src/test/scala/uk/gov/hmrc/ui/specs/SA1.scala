@@ -432,5 +432,109 @@ class SA1
       And("User lands on already submitted page")
       AlreadySubmitted.verifyPageTitle(AlreadySubmitted.pageTitle)
     }
+
+    Scenario("Agent submits SA1 form") {
+      Given("User enters login using the Authority Wizard page with confidence level above 50")
+      AuthWizard.loginAgent("Agent")
+      When("User navigates to Start details page")
+      StartPage.verifyPageTitle(StartPage.pageTitle)
+      Then("User begins to Register for Self Assessment")
+      StartPage.startNow()
+
+      And("User enters first and last name")
+      Name.verifyPageTitle(Name.pageTitle)
+      Name.submitName("Angy", "Doe")
+
+      Then("User has a previous last name")
+      AddPreviousLastName.verifyPageTitle(AddPreviousLastName.pageTitle)
+      AddPreviousLastName.continueAsYes()
+      PreviousLastName.verifyPageTitle(PreviousLastName.pageTitle)
+      PreviousLastName.submitPreviousLastName("Previously AGENT")
+      PreviousLastName.submitDate(PreviousLastName.Locators.lastNameChangeDate)
+      PreviousLastName.clickContinueButton()
+
+      Then("User enters date of birth")
+      DateOfBirth.verifyPageTitle(DateOfBirth.pageTitle)
+      DateOfBirth.submitDoB()
+      DateOfBirth.clickContinueButton()
+
+      And("User enters contact details")
+      ContactDetails.verifyPageTitle(ContactDetails.pageTitle)
+      ContactDetails.submitEmailAddress("agent.user.test@digital.hmrc.co.uk")
+      ContactDetails.submitPhoneNumber("(+44) 01938424 12912")
+      ContactDetails.clickContinueButton()
+
+      Then("User enters an address")
+      SelectCountry.submitCountry("United Kingdom")
+      SearchAddress.chooseManualAddress()
+      EnterAddress.enterManualAddress(
+        "25 Agent Street",
+        "Flat 12",
+        "Lane 2",
+        "City of Test",
+        "Z11 1ZZ"
+      )
+      ReviewAddress.confirmAddress()
+
+      And("User enters date of when they moved to their address")
+      AddressMoveDate.verifyPageTitle(AddressMoveDate.pageTitle)
+      AddressMoveDate.submitDate(AddressMoveDate.Locators.moveAddressDate)
+      AddressMoveDate.clickContinueButton()
+
+      Then("User has a National Insurance Number")
+      AddNino.verifyPageTitle(AddNino.pageTitle)
+      AddNino.continueAsYes()
+      Nino.verifyPageTitle(Nino.pageTitle)
+      Nino.submitNino(nino)
+
+      And("User provides reasons they need to complete a tax return")
+      TaxReturnReasons.verifyPageTitle(TaxReturnReasons.pageTitle)
+      TaxReturnReasons.unselectAllCheckboxes()
+      TaxReturnReasons.selectTaxReturnReasons("High Income Child Benefit Charge", true)
+      TaxReturnReasons.selectTaxReturnReasons("Trust or Settlement Income", true)
+      TaxReturnReasons.clickContinueButton()
+
+      Then("User enters date of when they last got income from a trust or settlement")
+      DateTrustSettlement.verifyPageTitle(DateTrustSettlement.pageTitle)
+      DateTrustSettlement.submitDate(DateTrustSettlement.Locators.dateTrustSettlement)
+      DateTrustSettlement.clickContinueButton()
+
+      Then("User enters date of when they started getting income from a trust or settlement")
+      DateHighIncomeChildBenefit.verifyPageTitle(DateHighIncomeChildBenefit.pageTitle)
+      DateHighIncomeChildBenefit.submitDate(DateHighIncomeChildBenefit.Locators.dateHighIncomeChildBenefit)
+      DateHighIncomeChildBenefit.clickContinueButton()
+
+      Then("User checks their answers")
+      CheckYourAnswers.verifyPageTitle(CheckYourAnswers.pageTitle)
+
+      And("User removed a National Insurance Number")
+      CheckYourAnswers.clickChangeLink("Check National Insurance Number")
+      AddNino.verifyPageTitle(AddNino.pageTitle)
+      AddNino.continueAsNo()
+
+      And("User provides reason to not having a National Insurance Number")
+      NoNino.verifyPageTitle(NoNino.pageTitle)
+      NoNino.inputOtherReason("This is the reason for User not having a NINO")
+      NoNino.clickContinueButton()
+
+      Then("User removes Previous Last Name")
+      CheckYourAnswers.clickChangeLink("Check Previous Last Name")
+      AddPreviousLastName.verifyPageTitle(AddPreviousLastName.pageTitle)
+      AddPreviousLastName.continueAsNo()
+      CheckYourAnswers.verifyPageTitle(CheckYourAnswers.pageTitle)
+      CheckYourAnswers.clickContinueButton()
+
+      And("User declares that the information provided is correct")
+      Declaration.verifyPageTitle(Declaration.pageTitle)
+      Declaration.submitDeclaration("Test Agent User")
+      Declaration.confirmSubmit()
+
+      Then("User checks their answers")
+      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+      Confirmation.navigateBackToPage()
+
+      And("User lands on already submitted page")
+      AlreadySubmitted.verifyPageTitle(AlreadySubmitted.pageTitle)
+    }
   }
 }
