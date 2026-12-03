@@ -63,10 +63,23 @@ object AuthWizard extends BasePage {
     this
   }
 
+  def fillAgentInputs(userType: String): Unit = {
+    driver.findElement(affinityGroup).sendKeys(userType)
+    driver.findElement(enrolmentKey).sendKeys("IR-SA-AGENT")
+    driver.findElement(enrolmentId).sendKeys("IRAgentReference")
+  }
+
   def login(ninoVal: String, confidenceVal: String, affinityGroupVal: String): Unit = {
     AuthWizard.navigateToPage(url)
     sendKeys(redirectUrl, buildRedirectUrl())
     fillInputs(ninoVal, confidenceVal, affinityGroupVal)
+    click(btnSubmit)
+  }
+
+  def loginAgent(userType: String): Unit = {
+    AuthWizard.navigateToPage(url)
+    sendKeys(redirectUrl, buildRedirectUrl())
+    fillAgentInputs(userType)
     click(btnSubmit)
   }
 }
