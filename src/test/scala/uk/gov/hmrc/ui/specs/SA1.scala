@@ -434,7 +434,7 @@ class SA1
     }
 
     Scenario("Agent submits SA1 form") {
-      Given("User enters login using the Authority Wizard page with confidence level above 50")
+      Given("User enters login using the Authority Wizard page as an Agent user")
       AuthWizard.loginAgent("Agent")
       When("User navigates to Start details page")
       StartPage.verifyPageTitle(StartPage.pageTitle)
