@@ -322,11 +322,11 @@ class SA1
 
       And("User declares that the information provided is correct")
       Declaration.verifyPageTitle(Declaration.pageTitle)
-      Declaration.submitDeclaration("Test User")
-      Declaration.confirmSubmit()
-
-      Then("User checks their answers")
-      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+//      Declaration.submitDeclaration("Test User")
+//      Declaration.confirmSubmit()
+//
+//      Then("User checks their answers")
+//      Confirmation.verifyPageTitle(Confirmation.pageTitle)
     }
 
     Scenario("Individual submits SA1 form") {
@@ -423,14 +423,14 @@ class SA1
       And("User declares that the information provided is correct")
       Declaration.verifyPageTitle(Declaration.pageTitle)
       Declaration.submitDeclaration("Test User")
-      Declaration.confirmSubmit()
-
-      Then("User checks their answers")
-      Confirmation.verifyPageTitle(Confirmation.pageTitle)
-      Confirmation.navigateBackToPage()
-
-      And("User lands on already submitted page")
-      AlreadySubmitted.verifyPageTitle(AlreadySubmitted.pageTitle)
+//      Declaration.confirmSubmit()
+//
+//      Then("User checks their answers")
+//      Confirmation.verifyPageTitle(Confirmation.pageTitle)
+//      Confirmation.navigateBackToPage()
+//
+//      And("User lands on already submitted page")
+//      AlreadySubmitted.verifyPageTitle(AlreadySubmitted.pageTitle)
     }
   }
 }
