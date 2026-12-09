@@ -41,12 +41,7 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
 
   /** Locator values */
   object Locators {
-    val btnContinue             = "//*[contains(@class,'govuk-button') and normalize-space()='Continue']"
-    val btnSaveAndContinue      = "//*[contains(@class,'govuk-button') and normalize-space()='Save and continue']"
-    val btnConfirmAndContinue   = "//*[contains(@class,'govuk-button') and normalize-space()='Confirm and continue']"
-    val btnConfirmAndSubmit     = "//*[contains(@class,'govuk-button') and normalize-space()='Confirm and submit']"
-    val btnConfirmSubmit        = "//button[@type='submit' and contains(normalize-space(.), 'Confirm and submit')]"
-    val btnAddPurchaser         = "//*[contains(@class,'govuk-button') and normalize-space()='Add a purchaser']"
+    val btnContinue             = ".govuk-button"
     val btnConfirmAddress       = "continue"
     val lnkBack                 = "Back"
     val btnSubmit               = ".govuk-button"
@@ -199,21 +194,21 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   /** Specific actions */
   def clickSubmitButton(): Unit = click(By.cssSelector(Locators.btnSubmit))
 
-  def clickContinueButton(): Unit = click(By.xpath(Locators.btnContinue))
+  def clickContinueButton(): Unit = click(By.cssSelector(Locators.btnContinue))
 
   def clickBackLink(): Unit = click(By.linkText(Locators.lnkBack))
 
-  def saveAndContinue(): Unit = click(By.xpath(Locators.btnSaveAndContinue))
+  def saveAndContinue(): Unit = click(By.cssSelector(Locators.btnContinue))
 
   def clickConfirmAddress(): Unit = click(By.id(Locators.btnConfirmAddress))
 
-  def confirmAndContinue(): Unit = click(By.xpath(Locators.btnConfirmAndContinue))
+  def confirmAndContinue(): Unit = click(By.cssSelector(Locators.btnContinue))
 
-  def confirmAndSubmit(): Unit = click(By.xpath(Locators.btnConfirmAndSubmit))
+  def confirmAndSubmit(): Unit = click(By.cssSelector(Locators.btnContinue))
 
-  def confirmSubmit(): Unit = click(By.xpath(Locators.btnConfirmSubmit))
+  def confirmSubmit(): Unit = click(By.cssSelector(Locators.btnContinue))
 
-  def clickAddPurchaser(): Unit = click(By.xpath(Locators.btnAddPurchaser))
+  def clickAddPurchaser(): Unit = click(By.cssSelector(Locators.btnContinue))
 
   def header(): Unit = click(By.cssSelector(Locators.lnkHeader))
 
