@@ -197,11 +197,13 @@ trait BasePage extends PageObject with Eventually with Matchers with LazyLogging
   def clickContinueButton(): Unit = {
     val wait = new WebDriverWait(driver, Duration.ofSeconds(10))
 
-    wait.until(
-      ExpectedConditions.elementToBeClickable(
-        By.cssSelector(Locators.btnContinue)
+    wait
+      .until(
+        ExpectedConditions.elementToBeClickable(
+          By.cssSelector(Locators.btnContinue)
+        )
       )
-    ).click()
+      .click()
   }
 
   def clickBackLink(): Unit = click(By.linkText(Locators.lnkBack))
